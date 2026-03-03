@@ -1,0 +1,150 @@
+@import "colors.css";
+
+* {
+    border: none;
+    
+    font-family: "CaskaydiaCove Nerd Font Propo", "CaskaydiaCove Nerd Font";
+    font-size: 16px;
+    font-weight: 800;
+
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+
+window#waybar {
+    color: @on_surface;
+    background: transparent;
+    border-radius: 10px;
+}
+window#waybar.empty {
+    background: @inverse_primary;
+}
+
+tooltip {
+    background: @secondary;
+    border: 1px solid @on_secondary;
+}
+
+tooltip label {
+    color: @on_secondary;
+}
+
+#workspaces button {
+    transition: all 250ms ease-in-out;
+    padding: 0 4px;
+    margin: 0 2px;
+
+
+    background-color: @inverse_primary;
+    color: @on_inverse_primary;
+
+    border-radius: 100px;
+}
+#workspaces button.empty {
+    background-color: @secondary;
+    color: @on_secondary;
+}
+#workspaces button.active {
+    min-width: 45px;
+
+    background-color: @tertiary;
+    color: @on_tertiary;
+
+    border-radius: 100px;
+}
+
+
+#battery,
+#pulseaudio,
+#network,
+#clock {
+    background-color: @primary;
+    color: @on_primary;
+
+            /* vertical    horizontal */
+    padding:    0           12px;
+    margin:     0           4px;
+
+    border-radius: 100px;
+
+}
+
+
+#upower {
+  background-color: @primary;
+  color: @on_primary;
+
+  padding: 0 12px;
+  margin: 0 4px;
+
+  border-radius: 100px;
+}
+#upower.charging {
+  background-color:#03a361;
+  color: #353635;
+}
+
+#pulseaudio {
+  color: @on_secondary
+}
+
+#network {
+  color: @on_primary;
+}
+
+#power-profiles-daemon {
+    padding: 4px 4px;
+    margin: 0 4px;
+
+    border-radius: 24px;
+}
+#power-profiles-daemon.performance {
+    background: @primary;
+    color: @on_primary;
+
+    padding: 4px 6px;
+}
+#power-profiles-daemon.balanced {
+    background: @secondary;
+    color: @on_secondary;
+}
+#power-profiles-daemon.power-saver {
+    background: @tertiary;
+    color: @on_tertiary;
+
+    padding: 4px 5px;
+
+}
+
+#bluetooth {
+    padding: 0 8px;
+    margin-left: 4px;
+
+    background: @secondary;
+    color: @on_secondary;
+
+    border-radius: 48px;
+}
+#bluetooth.connected {
+    background: @primary;
+    color: @on_primary;
+}
+
+#custom-wfrec {
+  color: #ff3b3b;
+  font-weight: bold;
+
+  padding: 0 8px;
+}
+
+#backlight {
+  background-color: @primary;
+  color: @on_primary;
+
+  border-radius: 100px;
+
+  padding: 0 12px;
+  margin: 0 4px;
+}

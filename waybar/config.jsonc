@@ -1,0 +1,143 @@
+{
+    "layer": "top",
+
+    // Margins 
+    "margin-left": 10,
+    "margin-right": 10,
+    "margin-top": 8,
+    "margin-bottom": 8,
+
+    // minimal height, let waybar decide
+    "height": 0, 
+
+    "modules-left": [
+        "niri/workspaces",
+        "hyprland/workspaces",
+    ],
+    "modules-center": [
+        "power-profiles-daemon",
+        "clock",
+        "bluetooth",
+    ],
+    "modules-right": [
+        "custom/wfrec",
+        "backlight",
+        "network",
+        "pulseaudio",
+        "upower",
+    ],
+
+    "upower": {
+	    "icon-size": 20,
+	    "tooltip": true,
+	    "tooltip-spacing": 20
+    },
+"backlight/slider": {
+    "min": 0,
+    "max": 100,
+    "orientation": "horizontal",
+    "device": "intel_backlight"
+},
+
+    "clock": {
+        // Example format: "12:34 PM"
+        "format": "{:%I:%M %p}",
+        
+        // Example tooltip format: "Jan 1st"
+	      "tooltip-format": "{:%b %d}",
+        "tooltip": true
+    },
+    "battery": {
+        "bat": "BAT0",
+        "interval": 60,
+        "states": {
+            "warning": 25,
+            "critical": 10
+        },
+        "format": "{capacity}% {icon}",
+        "format-charging": "{capacity}% {icon} ⚡",
+        "format-discharging": "{capacity}% {icon}",
+        "format-full": "{capacity}% ",
+        "format-icons": [
+            "",
+            "",
+            "",
+            "",
+            ""
+        ],
+        "max-length": 25
+    },
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-bluetooth": "{volume}% {icon}",
+        "format-muted": "muted ",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "phone-muted": "",
+            "portable": "",
+            "car": "",
+            "default": [
+                "",
+                ""
+            ]
+        },
+        "scroll-step": 1,
+        "on-click": "pavucontrol",
+        "ignored-sinks": [
+            "Easy Effects Sink"
+        ]
+    },
+    "network": {
+        "interface": "wlan0",
+        "format": "{ifname}",
+        "format-wifi": "{essid} ",
+        "format-ethernet": "{ipaddr}/{cidr} 󰊗",
+        "format-disconnected": "󰖪 disconnected",
+        "on-click": "kitty --class impala-float -e impala",
+        // show download and upload speed
+        "format-hover": "network-speed",
+        "max-length": 50
+    },
+    "niri/workspaces": {
+        "format": "{icon}"
+    },
+    "hyprland/workspaces": {
+      "persistent-workspaces": {
+        "*": 5, // 5 workspaces by default on every monitor
+        "HDMI-A-1": 5 // but only three on HDMI-A-1
+      }
+    },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}",
+        "tooltip": true,
+        "format-icons": {
+            "default": "",
+            "performance": "󰑮",
+            "balanced": "",
+            "power-saver": ""
+        }
+    },
+    "bluetooth": {
+        "format": "",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "blueman-manager"
+    },
+    "custom/wfrec": {
+  	  "exec": "~/.local/bin/wf-status",
+  	  "interval": 1,
+        "tooltip": false
+    },
+    "backlight": {
+      "device": "intel_backlight",
+      "format": "{percent}% {icon}",
+      "format-icons": ["", ""]
+    },
+}
